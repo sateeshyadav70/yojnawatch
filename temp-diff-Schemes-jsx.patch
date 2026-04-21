@@ -1,0 +1,39 @@
+import { useScheme } from '../context/SchemeContext'
+=======
+import React, { useState, useEffect } from 'react'
+import { useScheme } from '../context/SchemeContext'
+import { centralDepartments } from '../constants/centralDepartments'
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+          <select
+            className="p-2 border rounded bg-white dark:bg-gray-700 dark:text-gray-100"
+            value={filters.department}
+            onChange={(e) => handleFilterChange('department', e.target.value)}
+          >
+            <option value="">All Departments</option>
+            <option value="Rural Development">Rural Development</option>
+            <option value="Education">Education</option>
+            <option value="Health">Health</option>
+          </select>
+=======
+          <select
+            className="p-2 border rounded bg-white dark:bg-gray-700 dark:text-gray-100"
+            value={filters.department}
+            onChange={(e) => handleFilterChange('department', e.target.value)}
+          >
+            <option value="">All Departments</option>
+            {(() => {
+              let options = []
+              if (filters.type === '') {
+                options = centralDepartments
+              } else if (filters.type === 'Central') {
+                options = centralDepartments
+              } else if (filters.type === 'State') {
+                options = ['Rural Development', 'Education', 'Health']
+              }
+              return options.map((dept, index) => (
+                <option key={index} value={dept}>{dept}</option>
+              ))
+            })()}
+          </select>

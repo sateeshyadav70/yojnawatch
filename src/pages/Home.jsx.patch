@@ -1,0 +1,93 @@
+<div className="flex flex-col items-center">
+        <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-100">Department-wise Fund Distribution</h4>
+        <div className="relative w-48 h-48 mb-6">
+          {/* Simple pie chart representation using clipped divs */}
+          {fundDistribution.map((item, index) => {
+            const rotation = fundDistribution
+              .slice(0, index)
+              .reduce((sum, curr) => sum + curr.percentage * 3.6, 0)
+            const rotationEnd = rotation + item.percentage * 3.6
+
+            return (
+              <div
+                key={index}
+                className="absolute inset-0 rounded-full border-8"
+                style={{
+                  borderColor: 'transparent',
+                  borderTopColor: 'transparent',
+                  borderRightColor: 'transparent',
+                  borderBottomColor: 'transparent',
+                  clipPath: `polygon(50% 50%, 100% 50%, 50% 100%)`,
+                  transformOrigin: 'center center',
+                  transform: `rotate(${rotation}deg)`,
+                  borderTopColor: 'transparent',
+                  boxSizing: 'border-box',
+                  borderStyle: 'solid',
+                  borderWidth: '8px',
+                  borderColor: 'transparent',
+                  borderTopColor: [
+                    '#22c55e', '#3b82f6', '#ef4444', '#eab308', '#8b5cf6',
+                    '#ec4899', '#6366f1', '#14b8a6', '#f97316', '#06b6d4'
+                  ][index] || '#9ca3af',
+                }}
+              />
+            )
+          })}
+          <div className="absolute inset-10 rounded-full bg-gray-50 dark:bg-gray-900" />
+        </div>
+        <ul className="space-y-2 w-64">
+          {fundDistribution.map((item, index) => (
+            <li key={index} className="flex items-center text-gray-800 dark:text-gray-100">
+              <div
+                className={`w-5 h-5 rounded mr-3 ${
+                  colorClasses[index] || 'bg-gray-400'
+                }`}
+              ></div>
+              <span>{item.category}: {item.percentage}%</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+=======
+      {/* Pie Chart - Fund Distribution */}
+      <div className="flex flex-col items-center">
+        <h4 className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-100">Department-wise Fund Distribution</h4>
+        <div className="relative w-48 h-48 mb-6">
+          {/* Pie slices with distinct colors */}
+          {fundDistribution.map((item, index) => {
+            const rotation = fundDistribution
+              .slice(0, index)
+              .reduce((sum, curr) => sum + curr.percentage * 3.6, 0)
+            const sliceDegrees = item.percentage * 3.6
+
+            return (
+              <div
+                key={index}
+                className="absolute inset-0 rounded-full"
+                style={{
+                  clipPath: 'polygon(50% 50%, 100% 50%, 50% 0%)',
+                  backgroundColor: [
+                    '#22c55e', '#3b82f6', '#ef4444', '#eab308', '#8b5cf6',
+                    '#ec4899', '#6366f1', '#14b8a6', '#f97316', '#06b6d4'
+                  ][index] || '#9ca3af',
+                  transformOrigin: '50% 50%',
+                  transform: `rotate(${rotation}deg) skewY(${90 - sliceDegrees}deg)`
+                }}
+              />
+            )
+          })}
+          <div className="absolute inset-16 rounded-full bg-gray-50 dark:bg-gray-900" />
+        </div>
+        <ul className="space-y-2 w-64">
+          {fundDistribution.map((item, index) => (
+            <li key={index} className="flex items-center text-gray-800 dark:text-gray-100">
+              <div
+                className={`w-5 h-5 rounded mr-3 ${
+                  colorClasses[index] || 'bg-gray-400'
+                }`}
+              ></div>
+              <span>{item.category}: {item.percentage}%</span>
+            </li>
+          ))}
+        </ul>
+      </div>

@@ -1,0 +1,23 @@
+export const districtDepartments = [
+  "District Rural Development Agency (DRDA)",
+  "District Social Welfare Office",
+  "District Health Office (Civil Surgeon Office)",
+  "District Education Office (DEO)",
+  "District Agriculture Office",
+  "District Horticulture Office",
+  "District Animal & Fisheries Office",
+  "District Land Records & Revenue Office",
+  "District Water Resources / Minor Irrigation Office",
+  "District Public Health Engineering (PHED)",
+  "District Public Works Department (PWD)",
+  "District Industries Center (DIC)",
+  "District Labour Office",
+  "District Transport Office (DTO)",
+  "District Food & Supply Office (DFSO)",
+  "District Cooperative Office",
+  "District Welfare Office",
+  "District Minority Welfare Office",
+  "District Environment & Forest Office",
+  "Disaster Management Office (DDMA)",
+  "District Tourism Office"
+];

@@ -1,0 +1,7 @@
+export const biharBlocks = [
+  "Block 1",
+  "Block 2",
+  "Block 3",
+  "Block 4",
+  "Block 5"
+];
